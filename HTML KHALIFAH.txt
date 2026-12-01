@@ -8,6 +8,102 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--ink)}
 header{background:linear-gradient(120deg,#10243b,#087f68);color:white;padding:28px 18px;text-align:center}
 header h1{margin:0;font-size:clamp(25px,5vw,40px);letter-spacing:1px}header p{margin:8px 0 0;color:#f7dfa0}
+
+.hero-header{
+  position:relative;
+  overflow:hidden;
+  min-height:285px;
+  padding:34px 20px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 78% 45%,#159c8d 0%,transparent 38%),
+    radial-gradient(ellipse at 15% 20%,#087c70 0%,transparent 45%),
+    linear-gradient(115deg,#064e50,#087f75 55%,#075b5b);
+  border-bottom:5px solid #e8c66e;
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:1200px;
+  min-height:215px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.hero-text{
+  flex:1;
+  text-align:center;
+  padding-left:30px;
+}
+
+.hero-label{
+  display:inline-block;
+  color:#ffdf83;
+  font-size:14px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.hero-text h1{
+  color:#fff9e9;
+  font-size:clamp(32px,5vw,56px);
+  font-weight:900;
+  letter-spacing:2px;
+  margin:0 0 10px;
+  text-shadow:0 3px 5px #003c35;
+}
+
+.hero-text p{
+  color:#ffe5a1;
+  font-size:clamp(16px,2vw,22px);
+  font-weight:bold;
+  font-style:italic;
+  margin:10px 0;
+}
+
+.hero-text small{
+  display:block;
+  color:#effff8;
+  font-size:13px;
+  margin-top:6px;
+}
+
+.hero-mosque{
+  width:340px;
+  flex-shrink:0;
+  filter:drop-shadow(0 8px 12px #003c3555);
+}
+
+.hero-mosque svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+@media(max-width:700px){
+  .hero-header{
+    padding:25px 14px;
+  }
+
+  .hero-content{
+    flex-direction:column;
+    gap:5px;
+  }
+
+  .hero-text{
+    padding:0;
+  }
+
+  .hero-mosque{
+    width:190px;
+  }
+}
+
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#fff;padding:12px;position:sticky;top:0;box-shadow:0 2px 8px #0001;z-index:2}
 button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
 nav button{background:#e9f2ef;color:var(--navy)}nav button.active{background:var(--navy);color:#fff}
@@ -17,23 +113,379 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ccd8d4;border-ra
 label{font-weight:bold;font-size:14px}textarea{min-height:90px}.hidden{display:none}.stat{background:#f0f7f4;border-left:4px solid var(--gold);padding:15px;border-radius:10px}.stat b{display:block;font-size:27px;color:var(--navy)}
 .card{border:1px solid #e1e9e5;border-radius:12px;padding:14px}.card a{color:var(--green);font-weight:bold}
 footer{text-align:center;padding:25px;color:#718078;font-size:13px}
+/* ===== TEMA KHALIFAH SMART ===== */
+
+:root{
+  --navy:#123c4a;
+  --green:#087f75;
+  --gold:#e8bd55;
+  --pale:#edf8f4;
+  --ink:#183747;
+}
+
+body{
+  background:linear-gradient(180deg,#e5f5ef,#f9fcfa);
+  color:var(--ink);
+}
+
+nav{
+  gap:9px;
+  padding:14px;
+  background:rgba(255,255,255,.96);
+  border-radius:0 0 22px 22px;
+  box-shadow:0 5px 18px #0b61501a;
+}
+
+nav button{
+  border-radius:30px;
+  padding:12px 17px;
+  transition:all .2s ease;
+}
+
+nav button.active{
+  background:linear-gradient(135deg,#087f75,#075b5b);
+  color:white;
+}
+
+main{
+  max-width:1180px;
+  margin:28px auto;
+  padding:0 18px;
+}
+
+.panel{
+  border:1px solid #e8f1ec;
+  border-radius:24px;
+  padding:25px;
+  margin:16px 0;
+  box-shadow:0 8px 25px #174d3b12;
+}
+
+h2{
+  color:#087f75;
+  font-weight:700;
+}
+
+.stat{
+  background:linear-gradient(120deg,#e5f5f1,#f3f9e9);
+  border-left:5px solid #e8bd55;
+  border-radius:17px;
+  padding:19px;
+}
+
+.stat b{
+  color:#075b5b;
+  margin-bottom:5px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e3eee8;
+  border-radius:17px;
+  padding:19px;
+  margin:12px 0;
+  box-shadow:0 4px 14px #174d3b0c;
+}
+
+button,.btn{
+  border-radius:13px;
+  background:linear-gradient(135deg,#0b8b7b,#086b63);
+}
+
+button:hover{
+  filter:brightness(1.06);
+}
+
+input,select,textarea{
+  border:1px solid #d5e5dc;
+  border-radius:12px;
+  background:#fff;
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #a5d9c9;
+  border-color:#087f75;
+}
+
+@media(max-width:600px){
+  main{padding:0 10px}
+  .panel{padding:17px}
+  nav button{padding:10px 12px}
+}
+
+/* ===== KARTU AKTIVITAS BERANDA ===== */
+
+#home .grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0;
+}
+
+#home .stat{
+  min-height:100px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:16px 16px 16px 76px;
+  position:relative;
+  border:0;
+  border-left:5px solid #e8bd55;
+  background:linear-gradient(120deg,#e2f3ef,#f4f8e8);
+}
+
+#home .stat::before{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#fff;
+  font-size:29px;
+  box-shadow:0 3px 10px #174d3b16;
+}
+
+#home .stat:nth-child(1)::before{content:"📖"}
+#home .stat:nth-child(2)::before{content:"🤝"}
+#home .stat:nth-child(3)::before{content:"🏆"}
+
+#home .stat b{
+  font-size:27px;
+  margin-bottom:3px;
+}
+
+#home .panel .panel{
+  background:linear-gradient(120deg,#fff,#f7fbf6);
+  border-radius:22px;
+}
+
+@media(max-width:650px){
+  #home .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ===== PETUNJUK PENGGUNAAN ===== */
+
+#home .panel .panel{
+  position:relative;
+  padding:24px 25px;
+  border:1px solid #edf2e8;
+  box-shadow:0 5px 18px #174d3b0d;
+  overflow:hidden;
+}
+
+#home .panel .panel h2{
+  display:inline-block;
+  color:white;
+  background:linear-gradient(120deg,#087f75,#45a77d);
+  padding:11px 20px;
+  border-radius:30px;
+  font-size:19px;
+  margin-bottom:15px;
+  box-shadow:0 4px 10px #087f7525;
+}
+
+#home .panel .panel ol{
+  padding-left:28px;
+  line-height:1.9;
+  color:#244657;
+}
+
+#home .panel .panel li::marker{
+  color:#269879;
+  font-weight:bold;
+}
+
+#home .panel .panel .muted{
+  background:#eff6dc;
+  color:#087f75;
+  border-radius:18px;
+  padding:12px 16px;
+  font-style:italic;
+  line-height:1.6;
+}
+
+
+/* ===== PENYESUAIAN VISUAL SESUAI REFERENSI KHALIFAH SMART ===== */
+:root{--teal:#087e79;--teal-dark:#075f61;--mint:#e8f5ee;--gold:#e9c355;--cream:#fff9e9}
+body{background:linear-gradient(180deg,#f7fbf8 0%,#fff 64%);color:#24404a}
+.hero-header{min-height:264px;padding:20px 20px 36px;border:0;isolation:isolate;background:radial-gradient(ellipse at 50% 5%,#13a99e 0%,transparent 48%),radial-gradient(ellipse at 10% 78%,#05736f 0%,transparent 40%),linear-gradient(110deg,#07555e,#078b83 52%,#075c64)}
+.hero-header:before{content:"✦     ✧        ✦       ☾       ✦        ✧       ✦";position:absolute;inset:8px 0 auto;color:#f6d875;letter-spacing:clamp(12px,4vw,55px);font-size:24px;text-align:center;opacity:.85;pointer-events:none;z-index:-1}
+.hero-header:after{content:"";position:absolute;z-index:0;bottom:-1px;left:-3%;width:106%;height:28px;background:#f7fbf8;clip-path:polygon(0 28%,8% 62%,18% 72%,28% 100%,42% 73%,55% 86%,70% 100%,84% 65%,94% 74%,100% 32%,100% 100%,0 100%)}
+.hero-content{max-width:1300px;min-height:230px;justify-content:center;gap:20px}
+.hero-book{width:150px;flex:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff2bd;filter:drop-shadow(0 6px 7px #003f3b66);transform:rotate(-4deg)}
+.hero-book span{font-size:clamp(68px,8vw,112px);line-height:1}
+.hero-book small{margin-top:10px;font-weight:800;font-size:10px;letter-spacing:2px;color:#dff8e9}
+.hero-text{flex:0 1 820px;min-width:0;padding:0;text-align:center}
+.hero-label{font-size:clamp(11px,1.3vw,15px);letter-spacing:2.4px;text-shadow:0 2px 5px #003a36}
+.hero-text h1{font-size:clamp(38px,5.5vw,68px);letter-spacing:3px;color:#fffdf1;text-shadow:0 3px 0 #c4a444,0 6px 12px #003e39}
+.hero-text p{font-size:clamp(15px,2vw,22px);margin:10px 0 7px;color:#fff5dc}
+.hero-text small{font-size:14px;color:#fff}
+.hero-mosque{width:clamp(190px,21vw,300px);filter:drop-shadow(0 9px 13px #003c3555)}
+nav{position:sticky;top:8px;z-index:5;width:max-content;max-width:calc(100% - 24px);margin:-32px auto 22px;padding:9px 12px;gap:7px;justify-content:center;flex-wrap:wrap;border:1px solid #e5eee9;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 7px 22px #124b3c22}
+nav button{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:11px 15px;background:#f0f6f2;color:#214752;white-space:nowrap;font-size:14px;transition:transform .18s,background .18s}
+nav button span{font-size:17px;color:#087f75}
+nav button:hover{transform:translateY(-1px);filter:none;background:#e2f2eb}
+nav button.active{background:linear-gradient(135deg,#087f75,#075d61);color:#fff;box-shadow:0 3px 8px #087f7540}
+nav button.active span{color:#fff}
+main{max-width:1180px;margin:18px auto 28px;padding:0 18px}
+.panel{border:1px solid #e7efe9;border-radius:24px;padding:25px;background:#fff;box-shadow:0 8px 26px #16493812}
+.home-shell{padding:23px}
+.home-welcome{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:16px;padding:20px 25px 16px}
+.welcome-mark{width:66px;height:66px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#dff3e9,#f7f5d9);color:#07877d;font-size:43px;box-shadow:inset 0 0 0 1px #d1eadc}
+.home-welcome{border:0;padding:0;background:transparent;box-shadow:none}
+.home-welcome h2{margin:0 0 5px;font-size:clamp(21px,2.2vw,27px);color:#087f75}
+.home-welcome p{margin:0;line-height:1.55}
+#home .grid{margin:16px 0 18px;gap:14px}
+#home .stat{min-height:88px;border:1px solid #e3eee6;border-left:5px solid #e8bd55;border-radius:18px;padding:14px 14px 14px 78px;background:linear-gradient(110deg,#e3f4f0,#eef7ef);box-shadow:0 4px 12px #1649380a}
+#home .stat:nth-child(2){background:linear-gradient(110deg,#e6f4ec,#f2f7e9)}
+#home .stat:nth-child(3){background:linear-gradient(110deg,#f2f5e9,#fff9e5)}
+#home .stat::before{width:48px;height:48px;font-size:27px;box-shadow:0 3px 10px #174d3b16}
+#home .stat b{font-size:25px;color:#123f4b}
+#home .guide-panel{display:grid;grid-template-columns:190px 1fr;grid-template-areas:"mascot copy" "note note";align-items:center;gap:4px 24px;padding:18px 22px 12px;border-radius:23px;background:linear-gradient(145deg,#fff,#fbfdfb)}
+.guide-mascot{grid-area:mascot;position:relative;min-height:138px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:radial-gradient(ellipse at 50% 75%,#d7efd9,transparent 67%)}
+.mascot-face{position:relative;width:88px;height:94px;display:grid;place-items:center;margin-top:-18px;border:7px solid #fff;border-radius:50% 50% 45% 45%;background:#ffd6ad;color:#723c25;font-size:42px;box-shadow:0 5px 12px #184d3d20}
+.mascot-face:before{content:"";position:absolute;left:-8px;right:-8px;top:-10px;height:34px;border-radius:50% 50% 20% 20%;background:#f4f8ff;border:2px solid #91aab0}
+.mascot-book{position:absolute;bottom:7px;right:26px;font-size:43px;transform:rotate(-9deg);filter:drop-shadow(0 3px 2px #4565)}
+.mascot-spark{position:absolute;top:9px;right:27px;color:#d9ad37;font-size:25px}
+.guide-copy{grid-area:copy}
+#home .guide-copy h2{display:inline-block;margin:0 0 8px;padding:9px 20px;border-radius:999px;color:#fff;background:linear-gradient(120deg,#087f75,#43a87c);font-size:18px;box-shadow:0 4px 10px #087f7525}
+#home .guide-copy ol{margin:0;padding-left:24px;line-height:1.7;color:#244657}
+#home .guide-copy li::marker{color:#269879;font-weight:bold}
+#home .guide-note{grid-area:note;margin:0;padding:9px 15px;text-align:center;border-radius:999px;background:#eef6df;color:#087f75;font-style:italic;line-height:1.45}
+.card{border-radius:17px;border-color:#e3eee8}
+input:focus,select:focus,textarea:focus{outline:3px solid #a5d9c988;border-color:#087f75}
+button:focus-visible,nav button:focus-visible{outline:3px solid #e8bd55;outline-offset:2px}
+@media(max-width:900px){.hero-book{width:110px;flex-basis:110px}.hero-mosque{width:210px}nav{width:calc(100% - 22px);border-radius:22px}}
+@media(max-width:650px){.hero-header{padding:18px 12px 34px;min-height:0}.hero-content{min-height:0;gap:3px;flex-direction:column}.hero-book{display:none}.hero-mosque{width:155px}.hero-text h1{font-size:clamp(34px,10vw,50px)}nav{position:sticky;top:5px;margin:-24px auto 17px;padding:8px;gap:6px}nav button{padding:9px 11px;font-size:12px}main{padding:0 11px;margin-top:14px}.home-welcome{grid-template-columns:52px 1fr;gap:11px;padding:17px}.welcome-mark{width:48px;height:48px;font-size:32px;border-radius:16px}.home-welcome p{font-size:14px}#home .guide-panel{grid-template-columns:1fr;grid-template-areas:"copy" "mascot" "note";gap:10px}.guide-mascot{min-height:100px}.mascot-face{width:70px;height:76px}.mascot-book{right:calc(50% - 65px)}#home .guide-copy h2{font-size:16px}.panel{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Portal Administrasi Guru PAI */
+#adminpai .admin-doc{border:1px solid #dfece5;border-radius:16px;padding:16px;margin:12px 0;background:#fbfefc}
+#adminpai .admin-doc h3{margin:0 0 7px;color:#075f61}
+#adminpai .admin-meta{font-size:13px;color:#687b78;margin-bottom:10px}
+#adminpai .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#adminpai button{margin:4px 4px 4px 0}
+#adminpai textarea{line-height:1.55}
+
 </style>
 </head>
 <body>
-<header><h1>KHALIFAH SMART</h1><p>Belajar Kepemimpinan, Menghidupkan Keteladanan</p><small>Media Pembelajaran PAI dan BP • Kelas VI</small></header>
+<header class="hero-header">
+  <div class="hero-content">
+    <div class="hero-book" aria-hidden="true"><span>📖</span><small>ILMU • ADAB • AMAL</small></div>
+    <div class="hero-text">
+      <span class="hero-label">✦ MEDIA PEMBELAJARAN ISLAMI ✦</span>
+      <h1>KHALIFAH SMART</h1>
+      <p>Belajar dengan Ceria, Berakhlak Mulia</p>
+      <small>Media Pembelajaran Pendidikan Agama Islam</small>
+      <small>Untuk Siswa SD Kelas I – VI</small>
+    </div>
+    
+<div class="hero-mosque" aria-hidden="true">
+  <svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f8e9bd"/>
+        <stop offset="1" stop-color="#d9b65d"/>
+      </linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff8e8"/>
+        <stop offset="1" stop-color="#e9d7aa"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Bulan dan bintang -->
+    <g fill="#f3d47e">
+      <path d="M170 8a17 17 0 1 0 15 25A19 19 0 0 1 170 8Z"/>
+      <path d="M75 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+      <path d="M263 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+      <circle cx="112" cy="28" r="3"/>
+      <circle cx="231" cy="24" r="3"/>
+    </g>
+
+    <!-- Menara kiri -->
+    <g stroke="#d5ae55" stroke-width="2">
+      <path d="M43 91V53L59 30 75 53V91Z" fill="url(#wall)"/>
+      <path d="M51 53Q59 20 67 53Z" fill="#087f75"/>
+      <path d="M59 13C49 27 53 35 59 38 65 35 69 27 59 13Z" fill="#f2d27c"/>
+      <path d="M43 91H75V174H43Z" fill="url(#wall)"/>
+      <path d="M54 113Q59 101 64 113V137H54Z" fill="#087f75"/>
+    </g>
+
+    <!-- Menara kanan -->
+    <g stroke="#d5ae55" stroke-width="2">
+      <path d="M265 91V53L281 30 297 53V91Z" fill="url(#wall)"/>
+      <path d="M273 53Q281 20 289 53Z" fill="#087f75"/>
+      <path d="M281 13C271 27 275 35 281 38 287 35 291 27 281 13Z" fill="#f2d27c"/>
+      <path d="M265 91H297V174H265Z" fill="url(#wall)"/>
+      <path d="M276 113Q281 101 286 113V137H276Z" fill="#087f75"/>
+    </g>
+
+    <!-- Bangunan utama -->
+    <path d="M75 112H265V178H75Z" fill="url(#wall)" stroke="#d5ae55" stroke-width="2"/>
+
+    <!-- Kubah utama -->
+    <path d="M104 112Q170 -2 236 112Z" fill="url(#dome)" stroke="#d5ae55" stroke-width="2"/>
+    <path d="M125 103Q170 23 215 103Z" fill="#087f75" stroke="#f3d47e" stroke-width="2"/>
+    <path d="M170 1C160 16 164 23 170 27 176 23 180 16 170 1Z" fill="#f3d47e"/>
+    <path d="M166 29H174V38H166Z" fill="#f3d47e"/>
+
+    <!-- Jendela dan pintu -->
+    <g fill="#087f75" stroke="#d5ae55" stroke-width="2">
+      <path d="M91 130Q102 111 113 130V158H91Z"/>
+      <path d="M227 130Q238 111 249 130V158H227Z"/>
+      <path d="M145 178V145Q170 107 195 145V178Z"/>
+    </g>
+    <path d="M162 178V149Q170 137 178 149V178Z" fill="#f3d47e"/>
+
+    <!-- Tangga dan alas -->
+    <path d="M66 178H274V188H66Z" fill="#e7c36c"/>
+    <path d="M52 188H288V196H52Z" fill="#fff1ca" stroke="#d5ae55" stroke-width="2"/>
+
+    <!-- Buku terbuka di depan -->
+    <g transform="translate(130 192)">
+      <path d="M0 5Q20 -1 40 8V28Q20 19 0 25Z" fill="#fff8e8" stroke="#d5ae55" stroke-width="2"/>
+      <path d="M40 8Q60 -1 80 5V25Q60 19 40 28Z" fill="#f1dfb3" stroke="#d5ae55" stroke-width="2"/>
+      <path d="M40 8V28" stroke="#b18b43" stroke-width="2"/>
+      <path d="M9 10Q21 7 31 12M9 16Q21 13 31 18M49 12Q60 7 71 10M49 18Q60 13 71 16" fill="none" stroke="#bda56f" stroke-width="1.5"/>
+    </g>
+  </svg>
+</div>
+
+  </div>
+</header>
 <nav>
-<button class="active" onclick="showTab('home',this)">Beranda</button>
-<button onclick="showTab('attendance',this)">Absensi Murid</button>
-<button onclick="showTab('gallery',this);loadGallery()">Galeri Karya</button>
-<button onclick="showTab('input',this)">Hasil Belajar</button>
-<button onclick="showTab('teacher',this)">Dashboard Guru</button>
+<button class="active" onclick="showTab('home',this)"><span aria-hidden="true">⌂</span> Beranda</button>
+<button onclick="showTab('attendance',this)"><span aria-hidden="true">♟</span> Absensi Murid</button>
+<button onclick="showTab('materials',this);loadMateri()"><span aria-hidden="true">▤</span> Materi</button>
+<button onclick="showTab('tasks',this);loadTugas()"><span aria-hidden="true">✓</span> Tugas Siswa</button>
+<button onclick="showTab('gallery',this);loadGallery()"><span aria-hidden="true">▧</span> Galeri Karya</button>
+<button onclick="showTab('input',this)"><span aria-hidden="true">▥</span> Hasil Belajar</button>
+<button onclick="showTab('teacher',this)"><span aria-hidden="true">◉</span> Dashboard Guru</button>
+<button onclick="showTab('adminpai',this);adminPaiOpen()"><span aria-hidden="true">▦</span> Administrasi Guru</button>
 </nav>
 <main>
 <section id="home" class="tab">
-<div class="panel"><h2>Assalamu’alaikum, Pemimpin Hebat!</h2>
-<p>Mari belajar meneladani kepemimpinan Abu Bakar Ash-Shiddiq r.a. melalui kejujuran, amanah, keteguhan, kepedulian, dan tanggung jawab.</p>
-<div class="grid"><div class="stat"><b>01</b>Memahami kisah dan keteladanan</div><div class="stat"><b>02</b>Menganalisis masalah sehari-hari</div><div class="stat"><b>03</b>Membuat karya dan refleksi</div></div></div>
-<div class="panel"><h2>Petunjuk Penggunaan</h2><ol><li>Isi nama dan kelas pada menu Hasil Belajar.</li><li>Kerjakan pretest/kuis/posttest sesuai arahan guru.</li><li>Isi refleksi dan komitmen tindakan baik.</li><li>Karya kelompok dapat ditambahkan ke Galeri Karya.</li></ol><p class="muted">Gunakan nama seperlunya. Jangan memasukkan alamat rumah, nomor telepon, atau data pribadi sensitif.</p></div>
+<div class="panel home-shell"><div class="home-welcome"><div class="welcome-mark" aria-hidden="true">☪</div><div class="welcome-copy"><h2>Assalamu’alaikum, Pemimpin Hebat!</h2>
+<p>Selamat datang di KHALIFAH SMART! Mari belajar Pendidikan Agama Islam dengan menyenangkan, menambah ilmu, membiasakan perilaku baik, dan menjadi anak yang berakhlak mulia.</p></div></div>
+<div class="grid">
+  <div class="stat"><b>01</b>Belajar dan Menambah Ilmu</div>
+  <div class="stat"><b>02</b>Berlatih Berbuat Baik</div>
+  <div class="stat"><b>03</b>Berkarya dan Berbagi</div>
+</div>
+<div class="panel guide-panel"><div class="guide-mascot" aria-hidden="true"><span class="mascot-spark">✦</span><span class="mascot-face">☺</span><span class="mascot-book">📗</span></div><div class="guide-copy"><h2>💡 Petunjuk Penggunaan</h2><ol>
+  <li>Pilih menu pembelajaran yang ingin dibuka.</li>
+  <li>Bacalah materi dengan teliti.</li>
+  <li>Kerjakan latihan dan tugas sesuai arahan guru.</li>
+  <li>Isilah hasil belajar dan refleksi dengan jujur.</li>
+  <li>Tetap semangat belajar dan berbuat baik setiap hari.</li>
+</ol></div><p class="muted guide-note">“Gunakan nama seperlunya. Jangan memasukkan alamat rumah, nomor telepon, atau data pribadi sensitif.”</p></div></div>
 </section>
 <section id="input" class="tab hidden">
 <div class="panel"><h2>Simpan Hasil Belajar</h2>
@@ -46,6 +498,17 @@ footer{text-align:center;padding:25px;color:#718078;font-size:13px}
 <label>Perasaan setelah belajar</label><select name="feeling"><option>Senang</option><option>Semangat</option><option>Biasa saja</option><option>Masih perlu bimbingan</option></select>
 <button type="submit">Simpan ke Database</button><p id="resultMsg" class="muted"></p>
 </form></div></section>
+<!-- HALAMAN MATERI -->
+<section id="materials" class="tab hidden">
+  <div class="panel">
+    <h2>📚 Materi Pembelajaran</h2>
+    <p class="muted">Pelajari materi PAI dan BP kelas VI.</p>
+    
+<div id="materiList">Memuat materi...</div>
+  </div>
+
+</section>
+
 <section id="gallery" class="tab hidden"><div class="panel"><h2>Galeri Karya Siswa</h2><p class="muted">Karya yang ditambahkan guru/kelompok akan tampil di sini.</p><div id="galleryList" class="grid">Memuat galeri...</div></div>
 <div class="panel"><h2>Tambahkan Karya Kelompok</h2><form id="galleryForm">
 <label>Nama kelompok</label><input name="group" required><label>Judul poster</label><input name="title" required>
@@ -53,6 +516,67 @@ footer{text-align:center;padding:25px;color:#718078;font-size:13px}
 <label>Tautan Google Drive poster</label><input name="link" type="url" placeholder="https://drive.google.com/..." required>
 <label>Catatan guru (opsional)</label><textarea name="note"></textarea><button type="submit">Tambahkan ke Galeri</button><p id="galleryMsg" class="muted"></p>
 </form><p class="muted">Atur akses file poster menjadi “Siapa saja yang memiliki link dapat melihat”.</p></div></section>
+<!-- HALAMAN TUGAS -->
+<section id="tasks" class="tab hidden">
+  <div class="panel">
+    <h2>📝 Tugas Siswa</h2>
+    <p class="muted">Pilih tugas dan baca petunjuk pengerjaannya.</p>
+    <div id="taskList">Memuat tugas...</div>
+  </div>
+
+  <div class="panel">
+    <h2>📤 Pengumpulan Tugas</h2>
+
+    <form id="submitTaskForm">
+      <label>Pilih Tugas</label>
+      <select name="idTugas" id="taskSelect" required>
+        <option value="">Pilih tugas</option>
+      </select>
+
+      <label>Nama Siswa</label>
+      <input name="nama" required placeholder="Nama lengkap">
+
+      <label>Kelas</label>
+      <input name="kelas" value="VI" required>
+
+      <label>Jawaban Teks</label>
+      <textarea name="jawaban"
+        placeholder="Tuliskan jawaban tugas di sini..."></textarea>
+
+      
+<label>Jenis Link Pengumpulan</label>
+<select name="jenisLink">
+  <option value="Google Drive">Google Drive</option>
+  <option value="YouTube">YouTube</option>
+  <option value="TikTok">TikTok</option>
+  <option value="Instagram">Instagram</option>
+</select>
+
+<label for="taskLink">Tempel Link Hasil Tugas (opsional)</label>
+<textarea
+  name="link"
+  id="taskLink"
+  rows="2"
+  inputmode="url"
+  autocomplete="url"
+  autocapitalize="none"
+  spellcheck="false"
+  placeholder="Tempel link Google Drive, YouTube, TikTok, atau Instagram"
+></textarea>
+
+<button type="button" id="pasteLinkButton">Tempel dari papan klip</button>
+<p id="pasteLinkMsg" class="muted"></p>
+
+<p class="muted">
+  Pastikan tautan dapat dibuka oleh guru.
+</p>
+
+
+      <button type="submit">Kirim Tugas</button>
+      <p id="submitTaskMsg" class="muted"></p>
+    </form>
+  </div>
+</section>
 <section id="attendance" class="tab hidden">
   <div class="panel">
     <h2>📝 ABSENSI MURID</h2>
@@ -116,16 +640,98 @@ footer{text-align:center;padding:25px;color:#718078;font-size:13px}
       <div id="recent"></div>
     </div>
   </div>
+<!-- PANEL ADMIN GURU -->
+<div class="panel">
+  <h2>📚 Tambahkan Materi Pembelajaran</h2>
+
+  <form id="materiFormGuru">
+    <label>Judul Materi</label>
+    <input name="judul" required
+      placeholder="Contoh: Keteladanan Abu Bakar">
+
+    <label>Kelas</label>
+    <input name="kelas" value="VI" required>
+
+    <label>Isi Materi</label>
+    <textarea name="isi" required
+      placeholder="Tuliskan materi pembelajaran di sini..."></textarea>
+
+    <button type="submit">Simpan Materi</button>
+    <p id="materiMsg" class="muted"></p>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>📝 Buat Tugas Siswa</h2>
+
+  <form id="tugasForm">
+    <label>Judul Tugas</label>
+    <input name="judul" required
+      placeholder="Contoh: Membuat Poster Keteladanan">
+
+    <label>Kelas</label>
+    <input name="kelas" value="VI" required>
+
+    <label>Deskripsi / Instruksi Tugas</label>
+    <textarea name="deskripsi" required
+      placeholder="Tuliskan petunjuk pengerjaan tugas..."></textarea>
+
+    <label>Batas Pengumpulan</label>
+    <input name="batas" type="date" required>
+
+    <button type="submit">Simpan Tugas</button>
+    <p id="tugasMsg" class="muted"></p>
+  </form>
+</div>
 </section>
+
+<section id="adminpai" class="tab hidden">
+  <div class="panel">
+    <h2>Portal Administrasi Guru PAI &amp; BP</h2>
+    <p class="muted">Pusat dokumen perencanaan, pelaksanaan, asesmen, dan pengelolaan pembelajaran kelas I–VI.</p>
+    <div class="grid">
+      <div><label for="apYear">Tahun ajaran</label><input id="apYear" value="2026/2027" placeholder="2026/2027"></div>
+      <div><label for="apClass">Kelas</label><select id="apClass"><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>VI</option></select></div>
+      <div><label for="apSemester">Semester</label><select id="apSemester"><option>Ganjil</option><option>Genap</option></select></div>
+      <div><label for="apTypeFilter">Jenis dokumen</label><select id="apTypeFilter"><option value="">Semua jenis</option></select></div>
+    </div>
+    <p class="muted">Gunakan PIN guru pada menu Dashboard Guru. Jika belum dimasukkan, portal akan memintanya.</p>
+    <button type="button" id="apSetupBtn">Siapkan Database Portal</button>
+    <button type="button" id="apRefreshBtn">Muat Dokumen</button>
+    <p id="apStatus" class="muted" role="status"></p>
+  </div>
+  <div class="panel">
+    <h2 id="apFormTitle">Tambah Dokumen Administrasi</h2>
+    <form id="apForm">
+      <input type="hidden" id="apId">
+      <div class="grid">
+        <div><label for="apType">Jenis dokumen</label><select id="apType" required></select></div>
+        <div><label for="apTitle">Judul dokumen</label><input id="apTitle" maxlength="180" required placeholder="Contoh: Program Tahunan PAI Kelas I"></div>
+      </div>
+      <label for="apContent">Isi dokumen / uraian</label>
+      <textarea id="apContent" rows="12" required maxlength="45000" placeholder="Tuliskan atau tempel isi dokumen di sini. Gunakan judul, subjudul, dan penomoran agar mudah dibaca."></textarea>
+      <label for="apNotes">Catatan (opsional)</label>
+      <textarea id="apNotes" rows="3" maxlength="5000" placeholder="Catatan penyusunan, sumber, atau tindak lanjut"></textarea>
+      <button type="submit" id="apSaveBtn">Simpan Dokumen</button>
+      <button type="button" id="apCancelBtn" class="btn">Batal / Dokumen Baru</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Arsip Dokumen</h2>
+    <div id="apList" aria-live="polite">Pilih Muat Dokumen untuk menampilkan arsip.</div>
+  </div>
+</section>
+
 </main>
 <footer>KHALIFAH SMART • SDN Banjarwaru 02 • PAI dan BP</footer>
 <script>
 function showTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
 function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function escapeHtml(value){return String(value==null?'':value).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
 document.getElementById('resultForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.target);d.score=Number(d.score||0);document.getElementById('resultMsg').textContent='Menyimpan...';google.script.run.withSuccessHandler(r=>{document.getElementById('resultMsg').textContent=r.message;e.target.reset()}).withFailureHandler(err=>document.getElementById('resultMsg').textContent=err.message).saveStudentResult(d)});
 document.getElementById('galleryForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.target);document.getElementById('galleryMsg').textContent='Menyimpan...';google.script.run.withSuccessHandler(r=>{document.getElementById('galleryMsg').textContent=r.message;e.target.reset();loadGallery()}).withFailureHandler(err=>document.getElementById('galleryMsg').textContent=err.message).saveGalleryItem(d)});
 function loadGallery(){google.script.run.withSuccessHandler(items=>{const el=document.getElementById('galleryList');el.innerHTML='';if(!items.length){el.textContent='Belum ada karya yang ditampilkan.';return}items.forEach(x=>{const d=document.createElement('div');d.className='card';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.group+' • '+x.value;const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Lihat poster';d.append(h,p,a);el.append(d)})}).withFailureHandler(e=>document.getElementById('galleryList').textContent=e.message).getGallery()}
-function loadDashboard(){const pin=document.getElementById('pin').value;document.getElementById('dashMsg').textContent='Memuat...';google.script.run.withSuccessHandler(d=>{document.getElementById('dashMsg').textContent='Data berhasil dimuat.';document.getElementById('dashData').classList.remove('hidden');const stats=[['Siswa tercatat',d.students],['Rata-rata pretest',d.preAvg],['Rata-rata posttest',d.postAvg],['Rata-rata kuis',d.quizAvg],['Refleksi masuk',d.reflectionCount],['Perubahan rata-rata',d.improvement===null?'—':(d.improvement>0?'+':'')+d.improvement]];document.getElementById('stats').innerHTML=stats.map(s=>'<div class="stat"><b>'+s[1]+'</b>'+s[0]+'</div>').join('');document.getElementById('recent').innerHTML=d.recent.map(r=>'<p>'+r.date+' • '+r.name+' ('+r.className+') • '+r.type+' • '+r.score+'</p>').join('')||'Belum ada data.'}).withFailureHandler(e=>{document.getElementById('dashMsg').textContent=e.message;document.getElementById('dashData').classList.add('hidden')}).getDashboard(pin)}
+function loadDashboard(){const pin=document.getElementById('pin').value;document.getElementById('dashMsg').textContent='Memuat...';google.script.run.withSuccessHandler(d=>{document.getElementById('dashMsg').textContent='Data berhasil dimuat.';document.getElementById('dashData').classList.remove('hidden');const stats=[['Siswa tercatat',d.students],['Rata-rata pretest',d.preAvg],['Rata-rata posttest',d.postAvg],['Rata-rata kuis',d.quizAvg],['Refleksi masuk',d.reflectionCount],['Perubahan rata-rata',d.improvement===null?'—':(d.improvement>0?'+':'')+d.improvement]];document.getElementById('stats').innerHTML=stats.map(s=>'<div class="stat"><b>'+escapeHtml(s[1])+'</b>'+escapeHtml(s[0])+'</div>').join('');document.getElementById('recent').innerHTML=d.recent.map(r=>'<p>'+[r.date,r.name+' ('+r.className+')',r.type,r.score].map(escapeHtml).join(' • ')+'</p>').join('')||'Belum ada data.'}).withFailureHandler(e=>{document.getElementById('dashMsg').textContent=e.message;document.getElementById('dashData').classList.add('hidden')}).getDashboard(pin)}
 
 function submitAttendance(event) {
   event.preventDefault();
@@ -146,7 +752,7 @@ function submitAttendance(event) {
 
   google.script.run
     .withSuccessHandler(function(result) {
-      message.textContent = result;
+      message.textContent = result.message;
       document.getElementById('attendanceForm').reset();
       button.disabled = false;
       button.textContent = 'Kirim Absensi';
@@ -158,5 +764,488 @@ function submitAttendance(event) {
     })
     .simpanAbsensi(data);
 }
+
+// ==========================================
+// PENGHUBUNG MATERI DAN TUGAS
+// ==========================================
+
+// MEMUAT MATERI
+function loadMateri() {
+  const el = document.getElementById('materiList');
+  el.textContent = 'Memuat materi...';
+
+  google.script.run
+    .withSuccessHandler(function(items) {
+      el.innerHTML = '';
+
+      if (!items.length) {
+        el.textContent = 'Belum ada materi pembelajaran.';
+        return;
+      }
+
+      items.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('h3');
+        title.textContent = item.judul;
+
+        const info = document.createElement('p');
+        info.className = 'muted';
+        info.textContent = 'Kelas ' + item.kelas + ' • ' + item.tanggal;
+
+        const content = document.createElement('p');
+        content.style.whiteSpace = 'pre-wrap';
+        content.textContent = item.isi;
+
+      
+const editButton = document.createElement('button');
+editButton.textContent = '✏️ Edit Materi';
+editButton.type = 'button';
+
+editButton.addEventListener('click', function() {
+  const judulBaru = prompt('Judul materi:', item.judul);
+  if (judulBaru === null) return;
+
+  const isiBaru = prompt('Isi materi:', item.isi);
+  if (isiBaru === null) return;
+
+  const kelasBaru = prompt('Kelas:', item.kelas);
+  if (kelasBaru === null) return;
+  const pin = prompt('Masukkan PIN guru untuk mengubah materi:');
+  if (pin === null || !pin) return;
+
+  if (!judulBaru.trim() || !isiBaru.trim()) {
+    alert('Judul dan isi materi wajib diisi.');
+    return;
+  }
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      alert(result.message);
+      loadMateri();
+    })
+    .withFailureHandler(function(error) {
+      alert(error.message);
+    })
+    .editMateri({
+      id: item.id,
+      judul: judulBaru,
+      isi: isiBaru,
+      kelas: kelasBaru
+    }, pin);
+});
+
+const deleteButton = document.createElement('button');
+deleteButton.textContent = '🗑️ Hapus Materi';
+deleteButton.type = 'button';
+
+deleteButton.addEventListener('click', function() {
+  if (!confirm('Yakin ingin menghapus materi ini?')) return;
+  const pin = prompt('Masukkan PIN guru untuk menghapus materi:');
+  if (pin === null || !pin) return;
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      alert(result.message);
+      loadMateri();
+    })
+    .withFailureHandler(function(error) {
+      alert(error.message);
+    })
+    .hapusMateri(item.id, pin);
+});
+
+card.append(title, info, content, editButton, deleteButton);
+el.appendChild(card);
+
+      });
+    })
+    .withFailureHandler(function(error) {
+      el.textContent = error.message;
+    })
+    .getMateri();
+}
+
+
+// MEMUAT TUGAS
+function loadTugas() {
+  const list = document.getElementById('taskList');
+  const select = document.getElementById('taskSelect');
+
+  list.textContent = 'Memuat tugas...';
+  select.innerHTML = '<option value="">Memuat tugas...</option>';
+
+  google.script.run
+    .withSuccessHandler(function(items) {
+      list.innerHTML = '';
+      select.innerHTML = '<option value="">Pilih tugas</option>';
+
+      if (!items || !items.length) {
+        list.textContent = 'Belum ada tugas.';
+        return;
+      }
+
+      items.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('h3');
+        title.textContent = item.judul;
+
+        const description = document.createElement('p');
+        description.textContent = item.deskripsi;
+
+        const info = document.createElement('p');
+        info.className = 'muted';
+        info.textContent =
+          'Kelas ' + item.kelas + ' • Batas: ' + item.batas;
+
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.textContent = '✏️ Edit Tugas';
+
+        editButton.addEventListener('click', function() {
+          const judul = prompt('Judul tugas:', item.judul);
+          if (judul === null) return;
+
+          const deskripsi = prompt('Deskripsi tugas:', item.deskripsi);
+          if (deskripsi === null) return;
+
+          const kelas = prompt('Kelas:', item.kelas);
+          if (kelas === null) return;
+
+          const batas = prompt('Batas pengumpulan (YYYY-MM-DD):', item.batas);
+          if (batas === null) return;
+          const pin = prompt('Masukkan PIN guru untuk mengubah tugas:');
+          if (pin === null || !pin) return;
+
+          if (!judul.trim() || !deskripsi.trim()) {
+            alert('Judul dan deskripsi wajib diisi.');
+            return;
+          }
+
+          google.script.run
+            .withSuccessHandler(function(result) {
+              alert(result.message);
+              loadTugas();
+            })
+            .withFailureHandler(function(error) {
+              alert(error.message);
+            })
+            .editTugas({
+              id: item.id,
+              judul: judul,
+              deskripsi: deskripsi,
+              kelas: kelas,
+              batas: batas
+            }, pin);
+        });
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = '🗑️ Hapus Tugas';
+
+        deleteButton.addEventListener('click', function() {
+          if (!confirm('Yakin ingin menghapus tugas ini?')) return;
+          const pin = prompt('Masukkan PIN guru untuk menghapus tugas:');
+          if (pin === null || !pin) return;
+
+          google.script.run
+            .withSuccessHandler(function(result) {
+              alert(result.message);
+              loadTugas();
+            })
+            .withFailureHandler(function(error) {
+              alert(error.message);
+            })
+            .hapusTugas(item.id, pin);
+        });
+
+        card.append(title, description, info, editButton, deleteButton);
+        list.appendChild(card);
+
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = item.judul;
+        select.appendChild(option);
+      });
+    })
+    .withFailureHandler(function(error) {
+      list.textContent = error.message;
+      select.innerHTML = '<option value="">Gagal memuat tugas</option>';
+    })
+    .getTugas();
+}
+
+
+// MENYIMPAN MATERI DARI FORM GURU
+document.getElementById('materiFormGuru')
+  .addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    const data = Object.fromEntries(new FormData(form).entries());
+    const pin = document.getElementById('pin').value || prompt('Masukkan PIN guru untuk menyimpan materi:');
+    const message = document.getElementById('materiMsg');
+    const button = form.querySelector('button[type="submit"]');
+
+    if (!pin) { message.textContent = 'PIN guru wajib diisi.'; return; }
+    button.disabled = true;
+    message.textContent = 'Menyimpan materi...';
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        message.textContent = result.message;
+        form.reset();
+        form.elements.kelas.value = 'VI';
+        button.disabled = false;
+        loadMateri();
+      })
+      .withFailureHandler(function(error) {
+        message.textContent = error.message;
+        button.disabled = false;
+      })
+      .saveMateri(data, pin);
+  });
+
+// MENYIMPAN PENGUMPULAN TUGAS SISWA
+const submitTaskForm = document.getElementById('submitTaskForm');
+
+if (submitTaskForm) {
+  loadTugas();
+
+  submitTaskForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const data = Object.fromEntries(
+      new FormData(submitTaskForm).entries()
+    );
+
+    data.link = (data.link || '').trim();
+    data.jawaban = (data.jawaban || '').trim();
+
+    const button = submitTaskForm.querySelector('button[type="submit"]');
+    const message = document.getElementById('submitTaskMsg');
+
+    button.disabled = true;
+    button.textContent = 'Mengirim...';
+    message.textContent = 'Sedang menyimpan tugas...';
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        message.textContent = result.message;
+        submitTaskForm.reset();
+        button.disabled = false;
+        button.textContent = 'Kirim Tugas';
+        loadTugas();
+      })
+      .withFailureHandler(function(error) {
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = 'Kirim Tugas';
+      })
+      .submitTugas(data);
+  });
+}
+const pasteLinkButton = document.getElementById('pasteLinkButton');
+
+if (pasteLinkButton) {
+  pasteLinkButton.addEventListener('click', async function () {
+    const field = document.getElementById('taskLink');
+    const message = document.getElementById('pasteLinkMsg');
+
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        throw new Error('Clipboard API tidak tersedia');
+      }
+
+      const text = await navigator.clipboard.readText();
+
+      if (!text.trim()) {
+        message.textContent =
+          'Papan klip kosong. Salin tautan terlebih dahulu.';
+        return;
+      }
+
+      field.value = text.trim();
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      message.textContent = 'Tautan berhasil ditempel.';
+    } catch (error) {
+      field.focus();
+      message.textContent =
+        'Tempel otomatis tidak diizinkan browser. Tekan dan tahan kolom tautan, lalu pilih Tempel.';
+    }
+  });
+}
+
+// MENYIMPAN TUGAS DARI DASHBOARD GURU
+const tugasForm = document.getElementById('tugasForm');
+
+if (tugasForm) {
+  tugasForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    const data = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    const pin = document.getElementById('pin').value;
+    const message = document.getElementById('tugasMsg');
+    const button = form.querySelector('button[type="submit"]');
+
+    if (!pin) {
+      message.textContent = 'Masukkan PIN guru terlebih dahulu.';
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = 'Menyimpan tugas...';
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        message.textContent = result.message;
+        form.reset();
+        form.elements.kelas.value = 'VI';
+        button.disabled = false;
+        loadTugas();
+      })
+      .withFailureHandler(function(error) {
+        message.textContent = error.message;
+        button.disabled = false;
+      })
+      .saveTugas(data, pin);
+  });
+}
+ 
+// ===== PORTAL ADMINISTRASI GURU PAI & BP =====
+const ADMIN_PAI_TYPES_UI = [
+  'PROTA','PROSEM','CP','TP','ATP','KKTP','KISI-KISI','OBSERVASI',
+  'KALENDER PENDIDIKAN','JADWAL MENGAJAR','JURNAL MENGAJAR','MODUL AJAR',
+  'ASESMEN','BANK SOAL','ANALISIS NILAI','REMEDIAL & PENGAYAAN',
+  'REKAP NILAI','REFLEKSI GURU','ARSIP DOKUMEN','GAME PAI'
+];
+let adminPaiPin = '';
+function adminPaiGetPin(){
+  const existing = document.getElementById('pin').value.trim();
+  if (existing) { adminPaiPin = existing; return existing; }
+  const entered = prompt('Masukkan PIN guru untuk membuka Portal Administrasi:');
+  if (!entered) return '';
+  adminPaiPin = entered.trim();
+  return adminPaiPin;
+}
+function adminPaiInit(){
+  const type = document.getElementById('apType');
+  const filter = document.getElementById('apTypeFilter');
+  if (!type || type.options.length) return;
+  ADMIN_PAI_TYPES_UI.forEach(t=>{
+    const a=document.createElement('option'); a.value=t; a.textContent=t; type.appendChild(a);
+    const b=document.createElement('option'); b.value=t; b.textContent=t; filter.appendChild(b);
+  });
+}
+function adminPaiOpen(){
+  adminPaiInit();
+  const pin=adminPaiGetPin();
+  if (!pin) { document.getElementById('apStatus').textContent='PIN diperlukan untuk menggunakan portal.'; return; }
+  adminPaiLoad();
+}
+function adminPaiPayload(){
+  return {
+    tahunAjaran:document.getElementById('apYear').value.trim(),
+    kelas:document.getElementById('apClass').value,
+    semester:document.getElementById('apSemester').value,
+    jenis:document.getElementById('apType').value,
+    judul:document.getElementById('apTitle').value.trim(),
+    isi:document.getElementById('apContent').value.trim(),
+    catatan:document.getElementById('apNotes').value.trim(),
+    id:document.getElementById('apId').value
+  };
+}
+function adminPaiSetup(){
+  const pin=adminPaiGetPin(); if(!pin)return;
+  const status=document.getElementById('apStatus'); status.textContent='Memeriksa dan menyiapkan database...';
+  google.script.run.withSuccessHandler(r=>{status.textContent=r.message;adminPaiLoad();})
+    .withFailureHandler(e=>status.textContent=e.message).adminPaiSetup(pin);
+}
+function adminPaiLoad(){
+  const pin=adminPaiGetPin(); if(!pin)return;
+  const status=document.getElementById('apStatus'), list=document.getElementById('apList');
+  status.textContent='Memuat arsip...'; list.textContent='Memuat...';
+  const filters={
+    tahunAjaran:document.getElementById('apYear').value.trim(),
+    kelas:document.getElementById('apClass').value,
+    semester:document.getElementById('apSemester').value,
+    jenis:document.getElementById('apTypeFilter').value
+  };
+  google.script.run.withSuccessHandler(items=>{
+    status.textContent=items.length+' dokumen ditemukan.';
+    list.innerHTML='';
+    if(!items.length){list.textContent='Belum ada dokumen untuk filter ini. Tambahkan dokumen melalui formulir di atas.';return;}
+    items.forEach(item=>{
+      const card=document.createElement('article');card.className='admin-doc';
+      const title=document.createElement('h3');title.textContent=item.judul;
+      const meta=document.createElement('div');meta.className='admin-meta';
+      meta.textContent=[item.jenis,'Kelas '+item.kelas,item.tahunAjaran,'Semester '+item.semester,'Diperbarui '+item.diperbarui].join(' • ');
+      const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.isi;
+      const note=document.createElement('p');note.className='muted';note.textContent=item.catatan?'Catatan: '+item.catatan:'';
+      const actions=document.createElement('div');actions.className='admin-actions';
+      const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';
+      edit.addEventListener('click',()=>adminPaiEdit(item));
+      const del=document.createElement('button');del.type='button';del.textContent='Hapus';
+      del.addEventListener('click',()=>adminPaiRemove(item.id));
+      const print=document.createElement('button');print.type='button';print.textContent='Cetak';
+      print.addEventListener('click',()=>adminPaiPrint(item));
+      actions.append(edit,del,print);card.append(title,meta,body,note,actions);list.appendChild(card);
+    });
+  }).withFailureHandler(e=>{status.textContent=e.message;list.textContent='Gagal memuat arsip.';}).adminPaiList(filters,pin);
+}
+function adminPaiEdit(item){
+  document.getElementById('apId').value=item.id;
+  document.getElementById('apYear').value=item.tahunAjaran;
+  document.getElementById('apClass').value=item.kelas;
+  document.getElementById('apSemester').value=item.semester;
+  document.getElementById('apType').value=item.jenis;
+  document.getElementById('apTitle').value=item.judul;
+  document.getElementById('apContent').value=item.isi;
+  document.getElementById('apNotes').value=item.catatan;
+  document.getElementById('apFormTitle').textContent='Edit Dokumen Administrasi';
+  document.getElementById('apSaveBtn').textContent='Simpan Perubahan';
+  document.getElementById('apForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function adminPaiReset(){
+  document.getElementById('apForm').reset();document.getElementById('apId').value='';
+  document.getElementById('apFormTitle').textContent='Tambah Dokumen Administrasi';
+  document.getElementById('apSaveBtn').textContent='Simpan Dokumen';
+  document.getElementById('apYear').value='2026/2027';
+}
+function adminPaiRemove(id){
+  if(!confirm('Hapus dokumen ini secara permanen?'))return;
+  const pin=adminPaiGetPin();if(!pin)return;
+  document.getElementById('apStatus').textContent='Menghapus dokumen...';
+  google.script.run.withSuccessHandler(r=>{document.getElementById('apStatus').textContent=r.message;adminPaiLoad();})
+    .withFailureHandler(e=>document.getElementById('apStatus').textContent=e.message).adminPaiDelete(id,pin);
+}
+function adminPaiPrint(item){
+  const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak dokumen.');return;}
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(item.judul)+'</title><style>body{font:14px Arial,sans-serif;line-height:1.6;color:#222;max-width:850px;margin:35px auto;padding:0 24px}h1{font-size:22px} .meta{color:#555;border-bottom:1px solid #bbb;padding-bottom:12px}pre{white-space:pre-wrap;font:inherit}</style></head><body><h1>'+esc(item.judul)+'</h1><p class="meta">KHALIFAH SMART • Administrasi Guru PAI &amp; BP<br>'+esc(item.jenis)+' • Kelas '+esc(item.kelas)+' • '+esc(item.tahunAjaran)+' • Semester '+esc(item.semester)+'</p><pre>'+esc(item.isi)+'</pre><p>'+esc(item.catatan)+'</p><script>window.onload=()=>window.print();<\/script></body></html>');
+  w.document.close();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  adminPaiInit();
+  const setup=document.getElementById('apSetupBtn'),refresh=document.getElementById('apRefreshBtn');
+  if(setup)setup.addEventListener('click',adminPaiSetup);
+  if(refresh)refresh.addEventListener('click',adminPaiLoad);
+  const form=document.getElementById('apForm');
+  if(form)form.addEventListener('submit',e=>{
+    e.preventDefault();const pin=adminPaiGetPin();if(!pin)return;
+    const data=adminPaiPayload(),button=document.getElementById('apSaveBtn'),status=document.getElementById('apStatus');
+    button.disabled=true;status.textContent='Menyimpan dokumen...';
+    google.script.run.withSuccessHandler(r=>{status.textContent=r.message;adminPaiReset();button.disabled=false;adminPaiLoad();})
+      .withFailureHandler(err=>{status.textContent=err.message;button.disabled=false;}).adminPaiSave(data,pin);
+  });
+  const cancel=document.getElementById('apCancelBtn');if(cancel)cancel.addEventListener('click',adminPaiReset);
+});
 
 </script></body></html>
