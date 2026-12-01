@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--navy:#10243b;--green:#087f68;--gold:#e7b84b;--pale:#f2f7f5;--ink:#203247}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--ink)}
+header{background:linear-gradient(120deg,#10243b,#087f68);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,5vw,40px);letter-spacing:1px}header p{margin:8px 0 0;color:#f7dfa0}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#fff;padding:12px;position:sticky;top:0;box-shadow:0 2px 8px #0001;z-index:2}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+nav button{background:#e9f2ef;color:var(--navy)}nav button.active{background:var(--navy);color:#fff}
+main{max-width:980px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 5px 20px #10243b0d}
+h2{color:var(--green);margin-top:0}.muted{color:#657587;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd8d4;border-radius:9px;margin:6px 0 13px;font:inherit}
+label{font-weight:bold;font-size:14px}textarea{min-height:90px}.hidden{display:none}.stat{background:#f0f7f4;border-left:4px solid var(--gold);padding:15px;border-radius:10px}.stat b{display:block;font-size:27px;color:var(--navy)}
+.card{border:1px solid #e1e9e5;border-radius:12px;padding:14px}.card a{color:var(--green);font-weight:bold}
+footer{text-align:center;padding:25px;color:#718078;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>KHALIFAH SMART</h1><p>Belajar Kepemimpinan, Menghidupkan Keteladanan</p><small>Media Pembelajaran PAI dan BP • Kelas VI</small></header>
+<nav>
+<button class="active" onclick="showTab('home',this)">Beranda</button>
+<button onclick="showTab('attendance',this)">Absensi Murid</button>
+<button onclick="showTab('gallery',this);loadGallery()">Galeri Karya</button>
+<button onclick="showTab('input',this)">Hasil Belajar</button>
+<button onclick="showTab('teacher',this)">Dashboard Guru</button>
+</nav>
+<main>
+<section id="home" class="tab">
+<div class="panel"><h2>Assalamu’alaikum, Pemimpin Hebat!</h2>
+<p>Mari belajar meneladani kepemimpinan Abu Bakar Ash-Shiddiq r.a. melalui kejujuran, amanah, keteguhan, kepedulian, dan tanggung jawab.</p>
+<div class="grid"><div class="stat"><b>01</b>Memahami kisah dan keteladanan</div><div class="stat"><b>02</b>Menganalisis masalah sehari-hari</div><div class="stat"><b>03</b>Membuat karya dan refleksi</div></div></div>
+<div class="panel"><h2>Petunjuk Penggunaan</h2><ol><li>Isi nama dan kelas pada menu Hasil Belajar.</li><li>Kerjakan pretest/kuis/posttest sesuai arahan guru.</li><li>Isi refleksi dan komitmen tindakan baik.</li><li>Karya kelompok dapat ditambahkan ke Galeri Karya.</li></ol><p class="muted">Gunakan nama seperlunya. Jangan memasukkan alamat rumah, nomor telepon, atau data pribadi sensitif.</p></div>
+</section>
+<section id="input" class="tab hidden">
+<div class="panel"><h2>Simpan Hasil Belajar</h2>
+<form id="resultForm">
+<div class="grid"><div><label>Nama siswa</label><input name="name" required></div><div><label>Kelas</label><input name="className" value="VI" required></div></div>
+<label>Jenis data</label><select name="type"><option>Pretest</option><option>Kuis</option><option>Posttest</option><option>Refleksi</option></select>
+<div id="scoreWrap"><label>Skor (0–100)</label><input name="score" type="number" min="0" max="100" value="0"></div>
+<label>Refleksi pembelajaran</label><textarea name="reflection" placeholder="Hal penting yang saya pelajari..."></textarea>
+<label>Komitmen tindakan</label><textarea name="commitment" placeholder="Mulai hari ini saya akan..."></textarea>
+<label>Perasaan setelah belajar</label><select name="feeling"><option>Senang</option><option>Semangat</option><option>Biasa saja</option><option>Masih perlu bimbingan</option></select>
+<button type="submit">Simpan ke Database</button><p id="resultMsg" class="muted"></p>
+</form></div></section>
+<section id="gallery" class="tab hidden"><div class="panel"><h2>Galeri Karya Siswa</h2><p class="muted">Karya yang ditambahkan guru/kelompok akan tampil di sini.</p><div id="galleryList" class="grid">Memuat galeri...</div></div>
+<div class="panel"><h2>Tambahkan Karya Kelompok</h2><form id="galleryForm">
+<label>Nama kelompok</label><input name="group" required><label>Judul poster</label><input name="title" required>
+<label>Nilai keteladanan</label><input name="value" placeholder="Contoh: jujur dan amanah">
+<label>Tautan Google Drive poster</label><input name="link" type="url" placeholder="https://drive.google.com/..." required>
+<label>Catatan guru (opsional)</label><textarea name="note"></textarea><button type="submit">Tambahkan ke Galeri</button><p id="galleryMsg" class="muted"></p>
+</form><p class="muted">Atur akses file poster menjadi “Siapa saja yang memiliki link dapat melihat”.</p></div></section>
+<section id="attendance" class="tab hidden">
+  <div class="panel">
+    <h2>📝 ABSENSI MURID</h2>
+    <p>Disiplin, Amanah, dan Bertanggung Jawab</p>
+
+    <form id="attendanceForm" onsubmit="submitAttendance(event)">
+
+      <label>Nama Lengkap Murid</label>
+      <input type="text" id="attName"
+        placeholder="Masukkan nama lengkap" required>
+
+      <label>Kelas</label>
+      <input type="text" id="attClass" value="VI" readonly>
+
+      <label>Tanggal Absensi</label>
+      <input type="date" id="attDate" required>
+
+      <label>Status Kehadiran</label>
+      <select id="attStatus" required>
+        <option value="">Pilih kehadiran</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+      </select>
+
+      <label>Keterangan</label>
+      <textarea id="attNote"
+        placeholder="Isi keterangan jika diperlukan"></textarea>
+
+      <button type="submit" id="attButton">
+        Kirim Absensi
+      </button>
+
+      <p id="attMessage"></p>
+    </form>
+  </div>
+</section>
+
+<section id="teacher" class="tab hidden">
+  <div class="panel">
+    <h2>Dashboard Guru</h2>
+
+    <p class="muted">
+      Masukkan PIN guru untuk melihat rekap.
+      PIN diverifikasi di server.
+    </p>
+
+    <label>PIN guru</label>
+    <input id="pin" type="password">
+
+    <button onclick="loadDashboard()">
+      Buka Dashboard
+    </button>
+
+    <p id="dashMsg" class="muted"></p>
+
+    <div id="dashData" class="hidden">
+      <div class="grid" id="stats"></div>
+
+      <h3>Entri terbaru</h3>
+      <div id="recent"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>KHALIFAH SMART • SDN Banjarwaru 02 • PAI dan BP</footer>
+<script>
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+document.getElementById('resultForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.target);d.score=Number(d.score||0);document.getElementById('resultMsg').textContent='Menyimpan...';google.script.run.withSuccessHandler(r=>{document.getElementById('resultMsg').textContent=r.message;e.target.reset()}).withFailureHandler(err=>document.getElementById('resultMsg').textContent=err.message).saveStudentResult(d)});
+document.getElementById('galleryForm').addEventListener('submit',e=>{e.preventDefault();const d=formData(e.target);document.getElementById('galleryMsg').textContent='Menyimpan...';google.script.run.withSuccessHandler(r=>{document.getElementById('galleryMsg').textContent=r.message;e.target.reset();loadGallery()}).withFailureHandler(err=>document.getElementById('galleryMsg').textContent=err.message).saveGalleryItem(d)});
+function loadGallery(){google.script.run.withSuccessHandler(items=>{const el=document.getElementById('galleryList');el.innerHTML='';if(!items.length){el.textContent='Belum ada karya yang ditampilkan.';return}items.forEach(x=>{const d=document.createElement('div');d.className='card';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.group+' • '+x.value;const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Lihat poster';d.append(h,p,a);el.append(d)})}).withFailureHandler(e=>document.getElementById('galleryList').textContent=e.message).getGallery()}
+function loadDashboard(){const pin=document.getElementById('pin').value;document.getElementById('dashMsg').textContent='Memuat...';google.script.run.withSuccessHandler(d=>{document.getElementById('dashMsg').textContent='Data berhasil dimuat.';document.getElementById('dashData').classList.remove('hidden');const stats=[['Siswa tercatat',d.students],['Rata-rata pretest',d.preAvg],['Rata-rata posttest',d.postAvg],['Rata-rata kuis',d.quizAvg],['Refleksi masuk',d.reflectionCount],['Perubahan rata-rata',d.improvement===null?'—':(d.improvement>0?'+':'')+d.improvement]];document.getElementById('stats').innerHTML=stats.map(s=>'<div class="stat"><b>'+s[1]+'</b>'+s[0]+'</div>').join('');document.getElementById('recent').innerHTML=d.recent.map(r=>'<p>'+r.date+' • '+r.name+' ('+r.className+') • '+r.type+' • '+r.score+'</p>').join('')||'Belum ada data.'}).withFailureHandler(e=>{document.getElementById('dashMsg').textContent=e.message;document.getElementById('dashData').classList.add('hidden')}).getDashboard(pin)}
+
+function submitAttendance(event) {
+  event.preventDefault();
+
+  const data = {
+    nama: document.getElementById('attName').value,
+    kelas: document.getElementById('attClass').value,
+    tanggal: document.getElementById('attDate').value,
+    status: document.getElementById('attStatus').value,
+    keterangan: document.getElementById('attNote').value
+  };
+
+  const button = document.getElementById('attButton');
+  const message = document.getElementById('attMessage');
+
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      message.textContent = result;
+      document.getElementById('attendanceForm').reset();
+      button.disabled = false;
+      button.textContent = 'Kirim Absensi';
+    })
+    .withFailureHandler(function(error) {
+      message.textContent = error.message;
+      button.disabled = false;
+      button.textContent = 'Kirim Absensi';
+    })
+    .simpanAbsensi(data);
+}
+
+</script></body></html>
